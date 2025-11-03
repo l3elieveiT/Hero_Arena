@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Hero_Arena/static/css/main.d3c1ac3a.css",
+    "main.js": "/Hero_Arena/static/js/main.77906cc1.js",
+    "static/js/453.a3129567.chunk.js": "/Hero_Arena/static/js/453.a3129567.chunk.js",
+    "index.html": "/Hero_Arena/index.html",
+    "main.d3c1ac3a.css.map": "/Hero_Arena/static/css/main.d3c1ac3a.css.map",
+    "main.77906cc1.js.map": "/Hero_Arena/static/js/main.77906cc1.js.map",
+    "453.a3129567.chunk.js.map": "/Hero_Arena/static/js/453.a3129567.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.d3c1ac3a.css",
+    "static/js/main.77906cc1.js"
+  ]
+}
