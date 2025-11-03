@@ -1,0 +1,194 @@
+/* ==== Base ==== */
+:root{
+  --bg:#0b1220; --panel:#0f1729; --card:#121b30; --muted:#9fb2ca; --fg:#e6f1ff;
+  --accent:#7dd3fc; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444; --line:#243244;
+  --glass: rgba(255,255,255,.06);
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto;background:linear-gradient(180deg,#0e1325,#08101b);color:var(--fg)}
+
+/* ==== Cards & Layout ==== */
+.page{padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.title{margin:0;font-size:22px;letter-spacing:.4px}
+.badges{display:flex;gap:8px}
+.badge{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#0b1426;color:var(--muted);font-size:12px}
+.glow{box-shadow:0 0 0 2px rgba(125,211,252,.25);color:#cfefff;border-color:rgba(125,211,252,.6)}
+.glow-danger{box-shadow:0 0 0 2px rgba(239,68,68,.25);color:#ffd1d1;border-color:rgba(239,68,68,.6)}
+
+.arena-grid{display:grid;grid-template-columns:1fr minmax(280px,420px) 1fr;gap:16px;align-items:start}
+@media (max-width:900px){ .arena-grid{grid-template-columns:1fr; } }
+
+/* ==== Buttons ==== */
+.btn{padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#0d162b;color:inherit;cursor:pointer;font-weight:700}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,#60a5fa,#7dd3fc);color:#072033;border:none}
+.btn.alt{background:linear-gradient(90deg,#a78bfa,#7c3aed);border:none}
+.btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,.35)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.buttons{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+.control-panel{position:relative}
+.over{text-align:center;margin-top:8px}
+
+/* ==== Log ==== */
+.log{margin-top:12px;background:#0b1426;border:1px solid var(--line)}
+.log h3{margin:0 0 8px}
+.log ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+.log li{font-size:14px;background:var(--glass);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px}
+
+/* ==== Character Card ==== */
+.char-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px;position:relative;overflow:hidden}
+.char-card.player{box-shadow:0 6px 28px rgba(96,165,250,.18)}
+.char-card.enemy{box-shadow:0 6px 28px rgba(248,113,113,.18)}
+.char-header{display:flex;align-items:center;gap:12px}
+.aura-ring{position:relative}
+.aura-ring::after{
+  content:'';position:absolute;inset:-6px;border-radius:16px;
+  background:conic-gradient(from 0deg,var(--aura),transparent 40%);filter:blur(10px);opacity:.6;z-index:0;
+  animation:spin 6s linear infinite;
+}
+.char-img{position:relative;z-index:1;width:84px;height:84px;border-radius:12px;background:#0e1630;padding:6px;border:1px solid var(--line)}
+.char-info h3{margin:0 0 2px}
+.cls{margin:0;color:var(--muted);font-size:12px}
+.weapon{margin:4px 0 0}
+
+.hp-wrap{margin-top:10px}
+.hp-bar{position:relative;height:18px;background:#101a2c;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.hp-fill{height:100%;background:linear-gradient(90deg,#34d399,#22c55e);transition:width .35s ease}
+.hp-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+/* ==== Animations ==== */
+@keyframes spin { to { transform:rotate(360deg)} }
+@keyframes punch {
+  0%{ transform:translateX(0) scale(1) }
+  40%{ transform:translateX(-12px) scale(1.03) }
+  100%{ transform:translateX(0) scale(1) }
+}
+@keyframes punch-r {
+  0%{ transform:translateX(0) scale(1) }
+  40%{ transform:translateX(12px) scale(1.03) }
+  100%{ transform:translateX(0) scale(1) }
+}
+@keyframes hit {
+  0%{ filter:none }
+  18%{ filter:brightness(1.6) saturate(1.3) }
+  100%{ filter:none }
+}
+.attack-anim.player{animation:punch .26s ease}
+.attack-anim.enemy{animation:punch-r .26s ease}
+.hit-anim{animation:hit .18s ease}
+
+/* ==== Build page tweaks (ถ้ามีใช้) ==== */
+.build input,.build select{margin:4px;padding:8px;border-radius:10px;border:1px solid var(--line);background:#0b1426;color:inherit}
+.weapon-detail{background:#0b1426;padding:10px;border-radius:10px;margin-top:8px;border:1px solid var(--line)}
+
+.invbar{
+  display:flex; gap:14px; align-items:center; justify-content:flex-end;
+  padding:8px 12px; margin-bottom:10px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+  border-radius:12px; font-size:13px; color:#cfe0f3;
+}
+.invbar b{ color:#fff }
+
+.modal{position:fixed; inset:0; display:grid; place-items:center; background:rgba(0,0,0,.55); z-index:50}
+.modal-card{width:min(720px,92vw); background:#111a2a; border:1px solid #243244; border-radius:16px; padding:16px}
+.shop-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; margin-top:8px}
+.shop-item{border:1px solid rgba(255,255,255,.12); background:#0c1526; color:inherit; padding:10px; border-radius:12px; text-align:left; cursor:pointer}
+.shop-item[disabled]{opacity:.5; cursor:not-allowed}
+.shop-name{font-weight:800}
+.shop-cost{font-size:12px; color:#bde2ff}
+.shop-desc{font-size:12px; color:#9fb2ca}
+
+.build-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:16px}
+@media (max-width:900px){ .build-grid{grid-template-columns:1fr} }
+.build-left label{display:block; font-size:12px; color:#9fb2ca; margin:6px 0 4px}
+.grid2{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.build-right{display:grid; place-items:center}
+
+.pt .btn.ghost{padding:0; line-height:1}
+
+.save-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.save-slot{min-height:140px}
+.save-head{font-size:12px;color:#9fb2ca;margin-bottom:6px}
+
+/* Layout คอมแบตแนวตั้ง: Enemy (บน) • Controls (กลาง) • Player (ล่าง) */
+.combat-vertical{display:grid; grid-template-rows:auto auto auto; gap:16px}
+.combat-side{display:grid; place-items:center}
+.side-wrap{position:relative}
+
+/* ตัวเลขดาเมจลอย */
+.dmg-float{
+  position:absolute; inset:auto 0 auto 0; top:6px; margin:auto; width:max-content;
+  background:rgba(239,68,68,.18); border:1px solid rgba(239,68,68,.4);
+  color:#ffb4b4; font-weight:900; padding:6px 10px; border-radius:10px;
+  text-shadow:0 2px 8px rgba(0,0,0,.4); animation:floatUp .8s ease-out forwards;
+}
+.dmg-float.player{top:auto; bottom:6px;}
+@keyframes floatUp { from{opacity:1; transform:translateY(0)} to{opacity:0; transform:translateY(-20px)} }
+
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.skill-card{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;background:#0c1526;cursor:pointer}
+.skill-card.active{outline:2px solid #7dd3fc}
+.sk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+.tag.damage{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.45)}
+.tag.heal{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.45)}
+.tag.buff{background:rgba(125,211,252,.12);border-color:rgba(125,211,252,.45)}
+.sk-body{font-size:12px;color:#cfe0f3}
+.sk-line{margin-bottom:3px}
+
+/* buttons */
+.btn.danger{background:#dc2626;border:1px solid #b91c1c}
+.btn.danger:hover{filter:brightness(1.05)}
+.btn.success{background:#16a34a;border:1px solid #15803d}
+.btn.success:hover{filter:brightness(1.05)}
+.btn.disabled{opacity:.5;pointer-events:none}
+
+/* Death overlay */
+.death-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.75);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  z-index:9999;
+}
+.death-text{
+  font-size:64px; letter-spacing:6px; color:#b91c1c;
+  text-shadow:0 0 24px rgba(185,28,28,.8);
+  font-weight:900; margin-bottom:16px; user-select:none;
+}
+.death-card{
+  background:#0b1220; border:1px solid rgba(255,255,255,.15);
+}
+.note{margin:6px 0; font-size:12px; color:#cfe0f3; opacity:.9}
+
+/* ===== Two-column battle layout ===== */
+.battle-grid{
+  display:grid;
+  grid-template-columns: 1.1fr 1fr; /* ซ้ายกว้างกว่านิด */
+  gap:16px;
+  align-items:start;
+  margin-top:12px;
+}
+.col-left .card, .col-right .card{ margin-bottom:16px; }
+.sticky-card{ position:sticky; top:84px; z-index:5; }
+
+/* ปุ่มในกล่องคำสั่งแนวตั้ง เต็มความกว้าง */
+.command .buttons.vertical{ display:flex; flex-direction:column; gap:10px; }
+.command .buttons.vertical .btn{ width:100%; height:44px; border-radius:10px; font-weight:700; }
+
+/* Log ฝั่งขวาให้อ่านง่าย */
+.col-right .log ul{ list-style:none; margin:0; padding:0; }
+.col-right .log li{
+  padding:8px 10px; border-radius:8px;
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06);
+  margin-bottom:6px;
+}
+
+/* Responsive: จอเล็กซ้อนเป็นคอลัมน์เดียว */
+@media (max-width: 980px){
+  .battle-grid{ grid-template-columns: 1fr; }
+  .sticky-card{ top:56px; }
+}
+
